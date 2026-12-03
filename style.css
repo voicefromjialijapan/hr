@@ -1,0 +1,119 @@
+:root {
+  --bg: #eef3f7;
+  --fg: #1d2a35;
+  --muted: #5d6f7d;
+  --accent: #2f6fa8;
+  --accent-fg: #ffffff;
+  --ring: rgba(47, 111, 168, .35);
+  --panel: #ffffff;
+  --panel-border: #cfdbe5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141b21;
+    --fg: #e6edf2;
+    --muted: #8fa1af;
+    --accent: #5aa2de;
+    --accent-fg: #0e1a24;
+    --ring: rgba(90, 162, 222, .4);
+    --panel: #1c262e;
+    --panel-border: #2d3b46;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  text-align: center;
+  padding: 1.5rem;
+}
+h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: .01em; }
+a { color: var(--accent); }
+.back { position: absolute; top: 1rem; left: 1.2rem; font-size: .95rem; }
+
+#status { margin: 0; min-height: 1.5em; color: var(--muted); font-size: .95rem; }
+#status.error { color: #c0392b; }
+
+/* 播放 / 停止按钮 */
+.controls { display: flex; align-items: center; gap: 1.6rem; }
+.controls button {
+  border-radius: 50%;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.controls button:hover:not(:disabled) { transform: scale(1.04); }
+.controls button:active:not(:disabled) { transform: scale(.97); }
+.controls button:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+.controls button:disabled { opacity: .45; cursor: default; }
+
+.play {
+  width: 9rem;
+  height: 9rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 1.15rem;
+  box-shadow: 0 0 0 0 var(--ring);
+}
+.play.playing { animation: pulse 1s ease-out infinite; }
+.stop {
+  width: 5rem;
+  height: 5rem;
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  font-size: 1rem;
+}
+
+/* 字幕区域：固定高度，字幕切换时页面不会跳动 */
+#subtitle {
+  width: min(36rem, 100%);
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .9rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: .6rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#subtitle:empty::before {
+  content: "字幕";
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* 目录页 */
+.menu { display: flex; flex-direction: column; gap: .8rem; width: min(20rem, 100%); }
+.menu a {
+  display: block;
+  padding: 1rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: .6rem;
+  color: var(--fg);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+.menu a:hover { border-color: var(--accent); }
+.menu a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@keyframes pulse {
+  to { box-shadow: 0 0 0 1.6rem rgba(0, 0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play.playing { animation: none; box-shadow: 0 0 0 .6rem var(--ring); }
+  .controls button { transition: none; }
+}
